@@ -1,0 +1,62 @@
+CAMERA MONITORING SYSTEM - QUICK START GUIDE
+==============================================
+
+INSTALLATION:
+1. Install dependencies:
+   pip install -r requirements.txt
+
+SETUP:
+1. Run the zone selector to define monitoring areas:
+   python zone_selector.py
+   
+   STEP 1: Select Camera Window
+   - Click and drag to select the camera window on your screen
+   - Press 's' to confirm selection
+   - Press 'q' to use full screen
+   
+   STEP 2: Define Detection Zones
+   - Click and drag to create detection zones within the camera feed
+   - Press 1-9 to select a zone by number
+   - Use LEFT/RIGHT arrow keys to rotate selected zone by 5°
+   - Use UP/DOWN arrow keys to rotate selected zone by 15°
+   - Press 's' to save configuration
+   - Press 'z' to undo, 'c' to clear all
+   - Press SPACE to refresh screen capture
+   
+   TIP: Draw zones at angles to match camera perspective!
+
+2. (Optional) Add custom alert sound:
+   - Place your audio file (WAV/MP3) in the project folder
+   - Update "alert_sound" in config.json
+
+RUNNING:
+1. Start the monitor:
+   python main.py
+   
+2. Controls while running:
+   - Press 'p' to toggle preview window
+   - Press 'r' to reset motion detector
+   - Press 'q' to quit
+
+CONFIGURATION (config.json):
+- sensitivity: 1-100 (lower = less sensitive, higher = more sensitive)
+- min_motion_area: Minimum pixel area to trigger detection (500 recommended)
+- alert_cooldown: Seconds between alerts (prevents spam)
+- fps: Frames per second to process
+- detector_type: "basic" or "ai" (ai not yet implemented)
+
+TUNING TIPS:
+- Too many false alerts? Increase sensitivity or min_motion_area
+- Missing motion? Decrease sensitivity
+- Zones not working? Re-run zone_selector.py to redraw
+
+FUTURE: AI OBJECT DETECTION
+To upgrade from basic motion to AI detection:
+1. Install additional dependencies:
+   pip install ultralytics
+   
+2. Change "detector_type" to "ai" in config.json
+
+3. AI detector will only alert for people/vehicles, ignoring
+   leaves, shadows, and other minor movements
+

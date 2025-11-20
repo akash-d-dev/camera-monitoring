@@ -1,0 +1,26 @@
+{
+  "screen_region": {
+    "top": 259,
+    "left": 2555,
+    "width": 1914,
+    "height": 1036
+  },
+  "detection_zones": [
+    {
+      "name": "zone_1",
+      "x": 630,
+      "y": 294,
+      "width": 142,
+      "height": 132,
+      "enabled": true,
+      "rotation": 210.0
+    }
+  ],
+  "sensitivity": 25,
+  "min_motion_area": 500,
+  "alert_cooldown": 5,
+  "alert_sound": "alarm.mp3",
+  "detector_type": "basic",
+  "fps": 10,
+  "frame_skip": 2
+}
